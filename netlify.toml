@@ -1,5 +1,5 @@
 [build]
-  command = "npm run build"
+  command = "node scripts/background-jobs.mjs && npm run build"
   publish = "public"
 
 [functions]

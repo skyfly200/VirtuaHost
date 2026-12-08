@@ -5,6 +5,7 @@ import { allTextModels, allSpeechModels, defaultTextModel, defaultSpeechModel, a
 import { cuesFor, GEMINI_DIRECT_CUES } from "../cues.js";
 import { features } from "./proxy.js";
 import { queueMode } from "../station-send.js";
+import { backgroundJobsOn } from "../background.js";
 import { libraryFeatures } from "../library/index.js";
 import { getStation } from "../station-profile-store.js";
 import { priceOf, speechTier, textTier } from "../pricing.js";
@@ -45,7 +46,7 @@ async function options(req: Request): Promise<Response> {
 
   return Response.json({
     provider,
-    features: { ...features(), library: libraryFeatures(), stationQueue: queueMode() },
+    features: { ...features(), library: libraryFeatures(), stationQueue: queueMode(), backgroundJobs: backgroundJobsOn() },
     ...(provider ? {} : { warning: NO_PROVIDER_MESSAGE }),
     station,
     // Models can only be chosen with OpenRouter; with Gemini direct the models are fixed.
