@@ -49,6 +49,8 @@ export async function mountSchedules(root, api) {
   } catch (err) { clear(root, h('p', { class: 'bad' }, `Could not load schedules: ${err.message}`)); return; }
 
   const queueOn = Boolean(options.features && options.features.stationQueue);
+  // Background jobs off (BACKGROUND_JOBS is not "on" in Netlify): nothing runs on its own; Run now still works.
+  const autoOn = Boolean(options.features && options.features.backgroundJobs);
   const listBox = h('div', { class: 'stack' });
   const reload = async () => { schedules = (await api.get('/schedules')).schedules; paintList(); };
 
@@ -156,6 +158,7 @@ export async function mountSchedules(root, api) {
       } catch (err) { toast(err.message, 'error'); } finally { submit.disabled = false; }
     } }, 'Create schedule');
     clear(formBox, h('h2', {}, 'New schedule'),
+      !autoOn ? h('p', { class: 'note warn small' }, 'Background jobs are switched off, so schedules do not run on their own. Run now still works. To switch them on, set BACKGROUND_JOBS=on in Netlify\'s environment variables and redeploy.') : null,
       !queueOn ? h('p', { class: 'note warn small' }, 'Sending to the station needs STATION_MODE=queue on the site (docs/NETLIFY.md). Until then a schedule only makes and saves the clips.') : null,
       prefill ? h('p', { class: 'note small' }, prefill) : null,
       h('div', { class: 'grid' },

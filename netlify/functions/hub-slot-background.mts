@@ -7,7 +7,7 @@ import { runSlot } from "../../lib/hub/runner.js";
 
 const log = createLogger("hub-slot");
 
-// A background function (the name ends in -background, so it may run for up to 15 minutes and answers 202 at once). Started by hub-tick with a
+// A background function (the name ends in -background, so it may run for up to 15 minutes and answers 202 at once). Started by the hub tick (lib/tick.ts) with a
 // signed body; anything else is ignored. Writes and speaks one slot's line using the site itself (HUB_SITE_KEY is a scoped service key).
 export default async (req: Request) => {
   let slotId = "";
